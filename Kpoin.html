@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f8f47">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kpoin">
+<title>Kpoin - Poin Kantin Digital</title>
+<!-- KPOIN (HP/PWA member) - satu file untuk Widget HTML/JavaScript atau Halaman Blogger. Database: kantin-kpoin-all.sql -->
+<style>
+:root{--g1:#78c850;--g2:#4cae45;--g3:#1f8f47;--dg:#0f6b34;--ink:#1c2a21;--muted:#667a6d;--line:#e3ece5;--bg:#f3f6f3;--white:#fff;--red:#c0392b;--amber:#f6c21a;--tile:#dff3f6;--shadow:0 10px 28px #14532d1a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit}button{border:0;cursor:pointer;color:inherit;background:none;padding:0}.hidden{display:none!important}svg.i{width:1em;height:1em;fill:currentColor;display:block}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--white);position:relative;box-shadow:0 0 40px #0002}
+/* auth */
+.authhead{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3));color:#fff;padding:48px 24px 70px;text-align:center;border-radius:0 0 32px 32px}.logo{width:68px;height:68px;border-radius:20px;background:#fff;color:var(--g3);display:grid;place-items:center;margin:0 auto 12px;font-size:38px;box-shadow:0 8px 20px #0003}.authhead h1{margin:0;font-size:28px;letter-spacing:2px}.authhead p{margin:4px 0 0;opacity:.92}
+.authcard{margin:-44px 16px 24px;background:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow)}.authcard h2{margin:0 0 4px;font-size:20px}.field{margin:12px 0}label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}input{width:100%;padding:13px 14px;border:1.5px solid #d8e5db;border-radius:13px;background:#fff;color:var(--ink);outline:0}input:focus{border-color:var(--g2)}
+.btn{display:block;width:100%;padding:14px;border-radius:14px;background:linear-gradient(135deg,var(--g2),var(--g3));color:#fff;font-weight:700;text-align:center;margin-top:8px}.btn:disabled{opacity:.55}.btn.ghost{background:#e8f4ea;color:var(--dg)}.sub{font-size:12.5px;color:var(--muted)}.err{color:var(--red)}.ok{color:var(--dg)}a{color:var(--g3);font-weight:600}.box{padding:11px 13px;border-radius:12px;background:#eef8ef;color:#245b35;font-size:13px}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff14}.hero:before{width:220px;height:220px;right:-70px;top:-60px}.hero:after{width:150px;height:150px;left:-50px;bottom:-40px}.hero>*{position:relative;z-index:1}
+.hrow{display:flex;align-items:center;gap:12px}.avatar{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--g3);display:grid;place-items:center;font-weight:800;font-size:20px;flex-shrink:0;box-shadow:0 4px 12px #0002}.hello{flex:1;min-width:0}.hello small{display:block;opacity:.92}.hello b{font-size:20px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.helpbtn{display:flex;align-items:center;gap:6px;background:#fff;color:var(--dg);border-radius:14px;padding:8px 12px;font-size:13px;font-weight:700;box-shadow:0 4px 12px #0002}.helpbtn svg{font-size:18px}
+.pcard{margin-top:16px;border-radius:20px;background:#0b3d2038;backdrop-filter:blur(6px);padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:end}.pcard small{opacity:.9;font-size:13px}.pts{font-size:42px;font-weight:900;letter-spacing:-1px;line-height:1.05;margin:2px 0 10px}.pts span+span{font-size:15px;font-weight:700;letter-spacing:0;margin-left:5px;opacity:.95}
+.pill{display:inline-block;background:#f2f7f2;color:var(--dg);font-weight:700;font-size:13px;padding:9px 14px;border-radius:99px}.lv{text-align:right}.lvrow{display:flex;justify-content:flex-end;align-items:center;margin-bottom:8px}.lvname{padding:6px 12px 6px 14px;border-radius:99px 0 0 99px;font-weight:800;font-size:13px;letter-spacing:.5px;color:#fff;background:var(--lvc,#b9772f)}.medal{width:34px;height:34px;border-radius:50%;background:var(--lvc,#b9772f);border:3px solid #fff;margin-left:-4px;box-shadow:0 2px 8px #0003;display:grid;place-items:center;color:#fff;font-size:16px}.lv b{display:block;font-size:16px}
+/* sections */
+.sec{padding:0 16px;margin-top:20px}.sech{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.sech h3{margin:0;font-size:17px;color:var(--dg)}.sech button{color:var(--g3);font-weight:700;font-size:13px}
+.carousel{margin:16px 0 0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 16px;scrollbar-width:none}.carousel::-webkit-scrollbar{display:none}.slide{flex:0 0 84%;scroll-snap-align:center;border-radius:18px;padding:18px;min-height:132px;color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}.slide h4{margin:0 0 4px;font-size:20px;line-height:1.15;max-width:72%}.slide p{margin:0;font-size:13px;max-width:70%;opacity:.95}.slide svg{position:absolute;right:14px;bottom:10px;font-size:84px;opacity:.28}.s1{background:linear-gradient(135deg,#1769aa,#2b9bd6)}.s2{background:linear-gradient(135deg,#e08a00,#f6c21a);color:#3a2a00}.s3{background:linear-gradient(135deg,#7a3fc4,#b574e8)}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:8px}.dots i{width:8px;height:8px;border-radius:99px;background:#cfe0d3;transition:.25s}.dots i.on{width:24px;background:var(--g2)}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.menu button{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12.5px;color:#34493c;text-align:center;line-height:1.2}.tile{width:100%;aspect-ratio:1;max-width:76px;border-radius:20px;background:var(--tile);display:grid;place-items:center;font-size:34px;box-shadow:0 6px 14px #1f8f4720}.tile.o{color:#e07b00;background:#fff0d9}.tile.b{color:#1769aa;background:#dff0fb}.tile.g{color:var(--g3);background:#e2f5e4}.tile.p{color:#7a3fc4;background:#efe5fa}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 8px;margin:0 -16px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}
+.rw{flex:0 0 160px;border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff;box-shadow:0 6px 16px #14532d0d}.rw .ri{width:40px;height:40px;border-radius:12px;background:#fff0d9;color:#e07b00;display:grid;place-items:center;font-size:24px;margin-bottom:8px}.rw b{display:block;font-size:14px;line-height:1.25;min-height:35px}.rw .c{color:var(--g3);font-weight:800;margin:4px 0}.bar{height:7px;background:#e6efe8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g3));border-radius:99px}.rw .sub,.rwrow .sub{margin-top:6px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 18px #14532d0d}.entry{padding:12px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0;padding-bottom:0}.entry:first-child{padding-top:0}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}.pos{color:var(--g3);font-weight:800}.neg{color:var(--red);font-weight:800}.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#e8f4ea;color:var(--dg);margin-right:4px}.tag.pt{background:#efe5fa;color:#6a2fb0}
+/* views */
+.view{display:none;padding-bottom:110px}.view.active{display:block}.top{background:linear-gradient(160deg,var(--g1),var(--g3));color:#fff;padding:calc(16px + env(safe-area-inset-top)) 16px 18px;border-radius:0 0 22px 22px}.top h2{margin:0;font-size:21px}.top p{margin:2px 0 0;font-size:13px;opacity:.92}.body{padding:16px}
+.qrwrap{background:#fff;border:2px dashed #b7d9bf;border-radius:22px;padding:16px;display:grid;place-items:center}.qrwrap svg{width:min(76vw,300px);height:auto;display:block}.qrname{text-align:center;margin-top:12px}.qrname b{font-size:20px;display:block}.seg{display:flex;background:#e8f1ea;border-radius:14px;padding:4px;margin-bottom:14px}.seg button{flex:1;padding:10px;border-radius:11px;font-weight:700;color:var(--muted)}.seg button.on{background:#fff;color:var(--dg);box-shadow:0 2px 8px #0001}
+.rwrow{display:flex;gap:12px;align-items:center}.rwrow .ri{width:46px;height:46px;border-radius:14px;background:#fff0d9;color:#e07b00;display:grid;place-items:center;font-size:26px;flex-shrink:0}.rwrow>div:last-child{flex:1;min-width:0}
+.prof{text-align:center;padding:6px 0 4px}.prof .avatar{width:76px;height:76px;font-size:34px;margin:0 auto 10px;background:#e2f5e4;box-shadow:none}.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span{color:var(--muted)}
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 4px calc(8px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 20px #14532d14}.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;color:#8a9a90;font-size:11px;font-weight:600;padding:6px 0}.nav button svg{font-size:25px}.nav button.on{color:var(--dg)}.nav .fab{margin-top:-30px}.nav .fab span.c{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,var(--g2),var(--dg));color:#fff;display:grid;place-items:center;border:5px solid #fff;box-shadow:0 8px 18px #0f6b3455}.nav .fab span.c svg{font-size:28px}.nav .fab.on{color:var(--dg)}
+.sheetbg{position:fixed;inset:0;background:#0007;z-index:40;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}.sheet h3{margin:0 0 10px;color:var(--dg)}.steps{margin:0 0 14px;padding-left:20px}.steps li{margin:7px 0}
+.iconbtn{position:relative;width:40px;height:40px;border-radius:50%;background:#ffffff2e;color:#fff;display:grid;place-items:center;font-size:22px;flex-shrink:0}.badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#e5483b;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid #fff}.top.tb{display:flex;align-items:center;gap:10px}.top.tb h2{flex:1}.back{width:36px;height:36px;border-radius:50%;background:#ffffff2e;color:#fff;font-size:24px;line-height:1;display:grid;place-items:center}
+.nitem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.nitem:last-child{border:0}.nitem:first-child{padding-top:0}.nic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px;flex-shrink:0;background:#e2f5e4;color:var(--g3)}.nic.a{background:#fff0d9;color:#e07b00}.nic.m{background:#fde8e6;color:var(--red)}.nitem.new .nt:after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5483b;margin-left:6px}.nt{font-weight:700}
+details{border-bottom:1px solid var(--line);padding:11px 0}details:last-child{border:0}summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--g3);font-size:20px;line-height:1}details[open] summary:after{content:"−"}details p{margin:8px 0 0;color:#455a4c;font-size:14px}.wa{background:linear-gradient(135deg,#25a244,#128a3c)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1c2a21;color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;z-index:50;max-width:90vw}
+#kp{position:fixed;inset:0;z-index:999999;overflow:auto;background:#e4ebe5;-webkit-overflow-scrolling:touch}
+.pv{background:#fff3c4;color:#6b5200;font-size:12px;font-weight:700;text-align:center;padding:6px;position:sticky;top:0;z-index:30}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid #d8e5db}.btn.gold{background:#8a6d00}.s4{background:linear-gradient(135deg,#1f8f47,#6cc24a)}
+.seg{margin:0 0 14px}.authcard .seg{margin-bottom:6px}.li{background:none}.li>span:last-child:not(.sw){color:#9aa9a0}
+.phead{background:linear-gradient(160deg,var(--g1),var(--g3));color:#fff;padding:calc(22px + env(safe-area-inset-top)) 16px 64px;border-radius:0 0 26px 26px;display:flex;gap:14px;align-items:center}
+.phead .avatar{width:84px;height:84px;font-size:38px;border:4px solid #ffffff80;overflow:hidden}.phead h2{margin:0;font-size:21px;letter-spacing:.5px}
+.chip{display:inline-block;background:#ffffff2e;border-radius:8px;padding:3px 10px;font-size:12px;margin-top:6px;font-weight:700}
+.stat{display:flex;gap:10px;margin:-44px 16px 0;position:relative}.stat>div{flex:1;background:#fff;border-radius:18px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.stat .c{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;color:#fff;background:var(--amber);flex:none}.stat small{color:var(--muted);display:block;font-size:12px}.stat b{font-size:16px}
+.lbl{font-size:12px;font-weight:800;color:#51685a;letter-spacing:.8px;margin:18px 4px 8px}
+.li{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}.li:last-child{border:0}
+.li .ci{width:40px;height:40px;border-radius:50%;background:#1f8f47;color:#fff;display:grid;place-items:center;font-size:20px;flex-shrink:0}.li>div{flex:1;min-width:0}.li small{display:block;color:var(--muted);font-size:12.5px}
+.sw{width:46px;height:26px;border-radius:99px;background:#cfd8d2;position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.sw.on{background:var(--g2)}.sw.on:after{left:23px}
+.qrwrap{border:0;background:#fff;padding:6px}.qrwrap svg{width:min(62vw,240px)}#qrBox.exp svg{opacity:.12}
+.evi{padding:12px 0;border-bottom:1px solid var(--line)}.evi:last-child{border:0}.evi:first-child{padding-top:0}
+.avatar{cursor:pointer}.avwrap{position:relative;flex-shrink:0;cursor:pointer}.avedit{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:var(--g3);color:#fff;display:grid;place-items:center;font-size:14px;border:2px solid #fff}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.mgrid button{aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid transparent;padding:0;background:#eef3ef}.mgrid button.on{border-color:var(--g3);box-shadow:0 0 0 2px #1f8f4733}.mgrid img{width:100%;height:100%;display:block;object-fit:cover}
+.eprev{width:84px;height:84px;margin:0 auto 6px;cursor:default}
+.evpromo{margin:14px 16px 0}.evpromo h3{margin:0 0 8px;font-size:15px;color:var(--dg)}.evtrack{position:relative;height:clamp(120px,24vh,180px);border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}.evtrack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .8s ease;cursor:zoom-in}.evtrack img.on{opacity:1;pointer-events:auto}.evdots{text-align:center;margin-top:8px}.evdots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c9d8cd;margin:0 3px}.evdots i.on{background:var(--g3)}.lightbox{position:fixed;inset:0;background:#000d;z-index:99;display:flex;align-items:center;justify-content:center;padding:14px}.lightbox img{max-width:100%;max-height:100%;border-radius:10px}.lightbox.hidden{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 4.6 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h8V7h2v4h8V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1 1H9zm6 0v1h-1a1 1 0 1 1 1-1zM4 13v7a1 1 0 0 0 1 1h6v-8zm9 0v8h6a1 1 0 0 0 1-1v-7z"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm4 0h4v2h-4zm-4 4h2v2h-2zm4 0h2v4h-2zm2-2h2v2h-2zm0 4h2v2h-2z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-2.05-4.95L14 10h7V3l-2.64 2.64A8.96 8.96 0 0 0 12 3zm-1 5v5l4.2 2.5.8-1.3-3.5-2.1V8z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2h12a1 1 0 0 1 1 1v19l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1zm2 5v2h8V7zm0 4v2h8v-2zm0 4v2h5v-2z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm1.9-7.1-.9.9c-.7.7-1 1.2-1 2.2h-2v-.5c0-1 .4-1.9 1.1-2.6l1.2-1.3a1.7 1.7 0 0 0 .5-1.2 2 2 0 0 0-4 0H8a4 4 0 0 1 8 0c0 .9-.4 1.7-1.1 2.5z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h13v3H5v1h15a1 1 0 0 1 1 1v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm14 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm7-6.2V11a7 7 0 0 0-5.2-6.8V3.2a1.8 1.8 0 0 0-3.6 0v1A7 7 0 0 0 5 11v4.8l-2 2v1h18v-1z"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm-1 3v1.2c-1.2.2-2 .9-2 1.9 0 1.2 1 1.7 2.4 2.1 1 .3 1.3.5 1.3.9s-.4.7-1.1.7c-.8 0-1.3-.3-1.4-.9H8.6c.1 1.1.9 1.8 2.4 2V17h2v-1.2c1.3-.2 2.1-.9 2.1-2 0-1.3-1-1.8-2.5-2.2-1-.3-1.2-.5-1.2-.8s.4-.6 1-.6c.7 0 1.1.3 1.2.8h1.6c-.1-1-.9-1.7-2.2-1.9V8z"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 0 0-10 0v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zM9 6a3 3 0 0 1 6 0v2H9z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zM5 10h14v10H5z"/></symbol>
+<symbol id="i-fp" viewBox="0 0 24 24"><path d="M12 11c-1.1 0-2 .9-2 2 0 2.2-.4 4-1.2 5.5l1.7 1c1-1.8 1.5-4 1.5-6.5a1 1 0 0 1 2 0c0 3-.6 5.6-1.8 7.8l1.7 1c1.4-2.5 2.1-5.5 2.1-8.8 0-1.7-1.3-3-3-3zM12 6a7 7 0 0 0-7 7c0 1.8-.2 3.2-.7 4.4l1.8.9c.6-1.4.9-3.2.9-5.3a5 5 0 0 1 10 0c0 1-.1 2-.3 3l2 .4c.2-1.1.3-2.3.3-3.4a7 7 0 0 0-7-7z"/></symbol>
+</defs></svg>
+<div id="kp"><div id="app">
+<div class="pv hidden" id="pv">Mode Preview Aktif — data contoh, tidak tersimpan</div>
+<section id="authView">
+<div class="authhead"><div class="logo" id="brLogo">K</div><h1 id="brName">Kpoin</h1><p>Poin Kantin Digital</p></div>
+<div class="authcard"><div class="seg"><button id="tLogin" class="on">Masuk</button><button id="tReg">Daftar</button></div>
+<div id="loginForm">
+<div class="field"><input id="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="Nomor HP (08...)"></div>
+<div class="field"><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="PIN 6 angka"></div>
+<button class="btn" id="loginBtn">Masuk</button>
+<button class="btn alt hidden" id="googleBtn"><b style="color:#4285f4">G</b>&nbsp; Lanjutkan dengan Google</button>
+<button class="btn alt hidden" id="bioBtn"><svg class="i" style="display:inline-block;vertical-align:-3px"><use href="#i-fp"/></svg> Masuk dengan sidik jari</button>
+<button class="btn gold hidden" id="demoBtn">Coba sebagai member (preview)</button>
+<p class="sub" id="loginMsg"></p></div>
+<div id="registerForm" class="hidden">
+<div class="box">Daftar cukup dengan nama dan nomor HP aktif, lalu buat PIN 6 angka untuk masuk.</div>
+<div class="field"><input id="regName" autocomplete="name" placeholder="Nama lengkap"></div>
+<div class="field"><input id="regPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nomor HP aktif (08...)"></div>
+<div class="field"><input id="regPin" type="password" inputmode="numeric" maxlength="6" placeholder="Buat PIN 6 angka"></div>
+<p class="sub">Nomor HP disimpan tertutup dan hanya dipakai untuk verifikasi serta pemulihan akun.</p>
+<button class="btn" id="registerBtn">Daftar Sekarang</button><p class="sub" id="registerMsg"></p></div>
+</div></section>
+<section id="appView" class="hidden">
+<div id="view-home" class="view active">
+<div class="hero"><div class="hrow"><div class="avatar" id="avatar">A</div><div class="hello"><small>Assalamualaikum</small><b id="helloName">Member</b></div>
+<button class="iconbtn" data-go="notif" aria-label="Notifikasi"><svg class="i"><use href="#i-bell"/></svg><span class="badge hidden" id="notifBadge">0</span></button>
+<button class="helpbtn" data-go="help"><svg class="i"><use href="#i-help"/></svg>Bantuan</button></div>
+<div class="pcard"><div><small>Poinku</small><div class="pts"><span id="points">0</span><span>poin</span></div><button class="pill" data-go="history" data-tab="all">Lihat Mutasi Poin</button></div>
+<div class="lv"><div class="lvrow"><span class="lvname" id="lvName">BRONZE</span><span class="medal"><svg class="i"><use href="#i-star"/></svg></span></div><small>Total Pembelanjaan</small><b id="spent">Rp0</b></div></div></div>
+<div class="carousel" id="carousel"></div><div class="dots" id="dots"></div>
+<div class="sec"><div class="menu">
+<button data-go="rewards"><span class="tile o"><svg class="i"><use href="#i-gift"/></svg></span>Hadiah</button>
+<button data-go="history" data-tab="sale"><span class="tile b"><svg class="i"><use href="#i-receipt"/></svg></span>Mutasi Belanja</button>
+<button data-go="history" data-tab="all"><span class="tile g"><svg class="i"><use href="#i-clock"/></svg></span>Riwayat Poin</button>
+<button data-go="qr" data-mode="redeem"><span class="tile p"><svg class="i"><use href="#i-qr"/></svg></span>Tukar Poin</button></div></div>
+<div class="sec"><div class="sech"><h3>Hadiah untuk Kamu</h3><button data-go="rewards">Lihat semua ›</button></div><div class="hscroll" id="homeRewards"></div></div>
+<div class="sec"><div class="sech"><h3>Transaksi Terakhir</h3><button data-go="history" data-tab="sale">Lihat semua ›</button></div><div class="card" id="homeSales"></div></div></div>
+<div id="view-event" class="view"><div class="top"><h2>Event &amp; Promo</h2></div><div class="carousel" id="evCarousel" style="margin-top:14px"></div><div class="evpromo hidden" id="evPromo"><h3>Pamflet Promo</h3><div class="evtrack" id="evTrack"></div><div class="evdots" id="evDots"></div></div><div id="lightbox" class="lightbox hidden"></div><div class="body"><div class="card" id="evList"></div></div></div>
+<div id="view-qr" class="view"><div class="top"><h2>QR Saya</h2></div><div class="body">
+<div class="seg"><button data-qr="pay" class="on">Scan Transaksi</button><button data-qr="redeem">Tukar Poin</button></div>
+<div class="card" style="text-align:center"><b style="font-size:20px" id="qrName">Nama</b><div class="sub" id="qrHint">Tunjukkan ke kasir sebelum membayar</div>
+<div class="qrwrap" id="qrBox" style="margin:12px 0 8px"><div id="qrCode"></div></div><div class="sub" id="qrLeft"></div>
+<button class="btn alt" id="qrNew">Buat QR baru</button></div>
+<p class="sub" style="text-align:center">Saldo: <b class="ok" id="qrPoints">0 poin</b></p></div></div>
+<div id="view-history" class="view"><div class="top"><h2>Histori</h2></div><div class="body">
+<div class="seg" id="hSeg"><button data-h="all" class="on">Semua</button><button data-h="sale">Belanja</button><button data-h="in">Poin masuk</button><button data-h="out">Ditukar</button></div>
+<div class="card" id="histList"></div></div></div>
+<div id="view-profile" class="view"><div class="phead"><div class="avwrap" id="pAvWrap"><div class="avatar" id="pAvatar">A</div><span class="avedit">✎</span></div><div><h2 id="pName">NAMA</h2><span class="chip" id="pId">ID Member</span><br><span class="chip" id="pLevel">BRONZE</span></div></div>
+<div class="stat"><div><span class="c"><svg class="i"><use href="#i-star"/></svg></span><span><small>Total Poin</small><b id="pPoints">0</b></span></div><div><span class="c" style="background:#1f8f47"><svg class="i"><use href="#i-receipt"/></svg></span><span><small>Total Belanja</small><b id="pSpent">Rp0</b></span></div></div>
+<div class="body"><div class="lbl">INFORMASI AKUN</div><div class="card" style="padding:4px 16px">
+<div class="li"><span class="ci"><svg class="i"><use href="#i-phone"/></svg></span><div><b id="pPhone">-</b><small>Nomor HP</small></div></div>
+<div class="li"><span class="ci"><svg class="i"><use href="#i-user"/></svg></span><div><b id="pVer">Terverifikasi</b><small id="pVerSub">Sudah dicek kasir</small></div></div></div>
+<div class="card"><b>Menuju level berikutnya</b><div class="bar" style="margin-top:10px"><i id="lvBar" style="width:0"></i></div><p class="sub" id="lvHint" style="margin:6px 0 0"></p></div>
+<div class="lbl">KEAMANAN &amp; PENGATURAN</div><div class="card" style="padding:4px 16px">
+<button class="li" data-sheet="edit"><span class="ci"><svg class="i"><use href="#i-pencil"/></svg></span><div><b>Edit Profil</b><small>Ubah nama, foto, dan nomor HP</small></div>›</button>
+<button class="li" data-sheet="pin"><span class="ci"><svg class="i"><use href="#i-lock"/></svg></span><div><b>Ubah PIN</b><small>Perbarui PIN keamananmu</small></div>›</button>
+<button class="li" id="bioRow"><span class="ci"><svg class="i"><use href="#i-fp"/></svg></span><div><b>Login Sidik Jari</b><small id="bioSub">Belum aktif</small></div><span class="sw" id="bioSw"></span></button>
+<button class="li hidden" id="gRow"><span class="ci"><b>G</b></span><div><b>Akun Google</b><small id="gSub">Belum tertaut</small></div><span class="sw" id="gSw"></span></button></div>
+<button class="btn ghost" data-go="help">Bantuan</button><button class="btn ghost" id="logout">Keluar</button></div></div>
+<div id="view-rewards" class="view"><div class="top tb"><button class="back" data-go="home" aria-label="Kembali">&#8249;</button><h2>Hadiah</h2></div><div class="body"><div class="box" id="rewardInfo" style="margin-bottom:12px"></div><div class="card" id="rewardList"></div></div></div>
+<div id="view-notif" class="view"><div class="top tb"><button class="back" data-go="home" aria-label="Kembali">&#8249;</button><h2>Notifikasi</h2></div><div class="body"><div class="card" id="notifList"></div></div></div>
+<div id="view-help" class="view"><div class="top tb"><button class="back" data-go="home" aria-label="Kembali">&#8249;</button><h2>Bantuan</h2></div><div class="body">
+<div class="card"><b>Butuh bantuan langsung?</b><p class="sub" id="helpNote" style="margin:4px 0 0"></p><div id="helpContact" style="margin-top:10px"></div></div>
+<div class="card"><b style="display:block;margin-bottom:6px">Pertanyaan umum</b><div id="faq"></div></div></div></div>
+<nav class="nav" id="nav">
+<button data-go="home" class="on"><svg class="i"><use href="#i-home"/></svg>Home</button>
+<button data-go="event"><svg class="i"><use href="#i-cal"/></svg>Event</button>
+<button data-go="qr" data-mode="pay" class="fab"><span class="c"><svg class="i"><use href="#i-qr"/></svg></span>QR</button>
+<button data-go="history"><svg class="i"><use href="#i-clock"/></svg>Histori</button>
+<button data-go="profile"><svg class="i"><use href="#i-user"/></svg>Profil</button></nav></section>
+<div id="sheetBg" class="sheetbg hidden"><div class="sheet" id="sheet"></div></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module">
+// KONFIGURASI APLIKASI
+const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY agar mode preview & data contoh hilang dan terhubung 100% ke Supabase
+const ENABLE_GOOGLE = false; // true bila provider Google sudah aktif di Supabase Authentication
+const SUPABASE_URL = "https://judtfescifkphlbtwoai.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_XTrKt738tYgFp8B_DozIvQ_pZFdk3sv";
+const LEVELS=[{n:'BRONZE',min:0,c:'#b9772f'},{n:'SILVER',min:500000,c:'#8e9aa6'},{n:'GOLD',min:2000000,c:'#d9a400'}];
+const $=id=>document.getElementById(id),rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID'),num=n=>Number(n||0).toLocaleString('id-ID'),dt=d=>new Date(d).toLocaleString('id-ID');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`,PAY={cash:'Tunai',qris:'QRIS',transfer:'Transfer',points:'Poin'},COL={blue:'s1',orange:'s2',purple:'s3',green:'s4'};
+const OKIMG=/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+\/=]+$/,okImg=v=>typeof v==='string'&&OKIMG.test(v)&&v.length<420000;
+let sb=null,token=null,portal=null,histTab='all',qrMode='pay',qrTimer=null,qrExp=0,carTimer=null,pollTimer=null,pend='',brand={name:'',logo:''};
+const ago=m=>new Date(Date.now()-m*6e4).toISOString();
+const demo=IS_PREVIEW?{student:{id:'demo',nis:'12345',name:'Andi Saputra',class_name:'7A',member_type:'student',points:125,qr_token:'x'},total_spent:735000,
+ settings:{rupiah_per_point:1000,redeem_rupiah_per_point:100,double_friday:true},rewards:[{id:'r1',name:'Es Teh Gratis',points_cost:50,stock:10},{id:'r2',name:'Nasi Goreng Gratis',points_cost:250,stock:5}],
+ events:[{id:'e1',title:'Poin x3 Akhir Tahun',body:'Belanja di kantin, poinnya dikali 3.',kind:'promo',multiplier:3,starts_on:'2026-12-21',ends_on:'2026-12-31',color:'blue'},{id:'e2',title:'Double Poin Jumat',body:'Belanja hari Jumat, poinnya dikali 2.',kind:'promo',multiplier:2,starts_on:'2026-12-01',ends_on:'2026-12-31',color:'orange'}],
+ announcements:[{id:'a1',title:'Selamat datang di Kpoin',body:'Kumpulkan poin dari setiap belanja.',created_at:ago(60)}],help:{whatsapp:'081234567890',note:'Admin kantin siap membantu pada jam istirahat.'},needs_contact:false,
+ profile:{member_no:'KP00000001',avatar:null,phone:'08123456789',google_linked:false},
+ history:[{description:'Poin dari transaksi CONTOH-1',points:15,type:'earn',created_at:ago(30)}],
+ sales:[{receipt_no:'CONTOH-1',total_amount:15000,points_earned:15,payment_method:'cash',points_used:0,points_value:0,created_at:ago(30),items:[{product_name:'Nasi Goreng',qty:1,unit_price:15000,subtotal:15000}]}]}:null;
+async function rpc(fn,a){const {data,error}=await sb.rpc(fn,a||{});if(error)throw error;return data}
+function say(id,t,e=false){$(id).textContent=t;$(id).className=e?'sub err':'sub ok'}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
+const digits=v=>String(v||'').replace(/\D/g,''),okPhone=v=>/^(\+62|62|0)8[0-9]{8,12}$/.test(String(v||'').replace(/[\s\-.()]/g,''));
+// ---- sidik jari (WebAuthn: kunci perangkat untuk membuka sesi tersimpan)
+const getBio=()=>{try{return JSON.parse(localStorage.getItem('kp_bio')||'null')}catch(e){return null}},setBio=o=>{try{localStorage.setItem('kp_bio',JSON.stringify(o))}catch(e){}};
+const b64=b=>btoa(String.fromCharCode.apply(null,new Uint8Array(b))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+// token sesi: setiap masuk berhasil, token di data sidik jari ikut diperbarui agar tidak basi
+const setToken=t=>{token=t;try{localStorage.setItem('kp_session',t)}catch(e){}const b=getBio();if(b&&b.t!==t)setBio({...b,t})};
+function bioErr(e){const n=e&&e.name;
+ if(n==='NotAllowedError')return 'Verifikasi dibatalkan, atau sidik jari/kunci layar belum diatur di HP (Pengaturan > Keamanan).';
+ if(n==='SecurityError')return 'Browser menolak sidik jari di halaman ini. Buka lewat alamat https blog langsung (bukan di dalam frame/aplikasi lain).';
+ if(n==='InvalidStateError')return 'Sidik jari sudah terdaftar. Nonaktifkan lalu aktifkan lagi.';
+ if(n==='NotSupportedError')return 'HP/browser ini tidak mendukung sidik jari. Gunakan Chrome terbaru.';
+ return (e&&e.message)||'Sidik jari gagal'}
+async function bioCheck(){
+ if(!window.isSecureContext)throw Error('Sidik jari hanya berjalan di alamat https.');
+ if(!window.PublicKeyCredential||!navigator.credentials)throw Error('Browser ini belum mendukung sidik jari. Gunakan Chrome terbaru.');
+ if(PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable){const ok=await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(()=>true);if(!ok)throw Error('HP belum memiliki sidik jari / kunci layar aktif. Atur dulu di Pengaturan HP.')}}
+async function bioEnable(){await bioCheck();
+ const uid=new TextEncoder().encode(String(portal.profile?.member_no||portal.student.id||'member')).slice(0,64);
+ const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Kpoin',id:location.hostname},user:{id:uid,name:String(portal.profile?.member_no||'member'),displayName:portal.student.name||'Member'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},attestation:'none',timeout:60000}});
+ setBio({id:b64(c.rawId),rp:location.hostname,t:token})}
+async function bioLogin(){await bioCheck();const b=getBio();if(!b||!b.id||!b.t)throw Error('Aktifkan dulu di Profil setelah masuk dengan PIN.');
+ if(b.rp&&b.rp!==location.hostname)throw Error('Alamat blog berubah ('+b.rp+' ke '+location.hostname+'). Masuk dengan PIN lalu aktifkan sidik jari lagi.');
+ await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id:unb64(b.id),transports:['internal']}],userVerification:'required',timeout:60000}});
+ token=b.t;try{await loadPortal()}catch(e){token=null;if(/sesi/i.test(String(e.message)))throw Error('Sesi login sudah berakhir. Masuk dengan PIN sekali, sidik jari akan aktif kembali otomatis.');throw e}
+ try{localStorage.setItem('kp_session',token)}catch(e){}enter()}
+let DEF_ICON='',PWA_M=null;
+function injectPwa(){const icon='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#1f8f47"/><text x="256" y="355" font-size="300" font-weight="800" text-anchor="middle" fill="#fff" font-family="Arial">K</text></svg>');
+ DEF_ICON=icon;const m=PWA_M={name:'Kpoin - Poin Kantin Digital',short_name:'Kpoin',start_url:location.href.split('#')[0],display:'standalone',background_color:'#ffffff',theme_color:'#1f8f47',icons:[{src:icon,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};
+ const l=document.createElement('link');l.rel='manifest';l.id='pwaManifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);setIcons(null);
+ const t=document.createElement('meta');t.name='theme-color';t.content='#1f8f47';document.head.appendChild(t);
+ if('serviceWorker'in navigator&&location.protocol==='https:'){try{const u=URL.createObjectURL(new Blob(["self.addEventListener('fetch',()=>{});"],{type:'text/javascript'}));navigator.serviceWorker.register(u).catch(()=>{})}catch(e){}}}
+// ---- masuk / daftar
+function showAuth(r){$('loginForm').classList.toggle('hidden',r);$('registerForm').classList.toggle('hidden',!r);$('tLogin').classList.toggle('on',!r);$('tReg').classList.toggle('on',r)}
+$('tLogin').onclick=()=>showAuth(false);$('tReg').onclick=()=>showAuth(true);
+$('loginBtn').onclick=async()=>{const b=$('loginBtn');try{const ph=$('phone').value.trim(),pin=$('pin').value;if(!okPhone(ph))throw Error('Nomor HP tidak valid (contoh: 081234567890)');if(!/^\d{6}$/.test(pin))throw Error('PIN harus 6 angka');b.disabled=true;
+ if(IS_PREVIEW){if(digits(ph)!=='08123456789'||pin!=='123456')throw Error('Mode Preview: gunakan 08123456789 / PIN 123456, atau tombol "Coba sebagai member"');startDemo()}
+ else{const r=await rpc('student_login_phone',{p_phone:ph,p_pin:pin});if(r.error)throw Error(r.error);setToken(r.session_token);await loadPortal();$('pin').value='';enter()}}catch(e){say('loginMsg',e.message,true)}finally{b.disabled=false}};
+function startDemo(){portal=structuredClone(demo);token='demo';$('pin').value='';enter()}
+$('demoBtn').onclick=startDemo;
+$('registerBtn').onclick=async()=>{const b=$('registerBtn');try{const a={p_full_name:$('regName').value.trim(),p_phone:$('regPhone').value.trim(),p_pin:$('regPin').value};
+ if(a.p_full_name.length<2)throw Error('Nama lengkap wajib diisi.');if(!okPhone(a.p_phone))throw Error('Nomor HP tidak valid (contoh: 081234567890)');if(!/^\d{6}$/.test(a.p_pin))throw Error('PIN harus 6 angka');b.disabled=true;
+ if(IS_PREVIEW)say('registerMsg','Mode Preview: data valid, pendaftaran hanya simulasi.');
+ else{const d=await rpc('kpoin_register',a);if(d&&d.error)throw Error(d.error);showAuth(false);$('phone').value=a.p_phone;$('regPin').value='';say('loginMsg',((d&&d.message)||'Pendaftaran berhasil.')+' Silakan masuk.')}}catch(e){say('registerMsg',e.message,true)}finally{b.disabled=false}};
+$('bioBtn').onclick=async()=>{try{if(IS_PREVIEW){toast('Mode Preview: sidik jari aktif di versi produksi');return}await bioLogin()}catch(e){say('loginMsg',bioErr(e),true)}};
+// ---- Google (opsional)
+$('googleBtn').onclick=async()=>{if(IS_PREVIEW){toast('Mode Preview: login Google aktif di versi produksi');return}try{localStorage.setItem('kp_google','login');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error}catch(e){say('loginMsg',e.message,true)}};
+async function googleReturn(){const f=localStorage.getItem('kp_google');if(!f)return;const {data}=await sb.auth.getSession();if(!data.session)return;localStorage.removeItem('kp_google');
+ try{if(f==='login'){const r=await rpc('student_login_google');if(r.error)throw Error(r.error);setToken(r.session_token)}else{const t=localStorage.getItem('kp_session');if(t){await rpc('student_link_google',{p_session_token:t});pend='Akun Google tertaut'}}}catch(e){say('loginMsg',e.message,true)}finally{await sb.auth.signOut()}}
+// ---- data & tampilan
+async function loadPortal(){try{portal=await rpc('kpoin_portal_data',{p_session_token:token})}catch(e){if(/sesi/i.test(e.message)){try{localStorage.removeItem('kp_session')}catch(x){}token=null}throw e}}
+function enter(){$('authView').classList.add('hidden');$('appView').classList.remove('hidden');render();go('home');clearInterval(pollTimer);if(!IS_PREVIEW)pollTimer=setInterval(()=>{if(!document.hidden)refresh()},20000);if(portal.needs_contact)openSheet('contact');if(pend){toast(pend);pend=''}}
+function level(sp){let L=LEVELS[0],nx=null;LEVELS.forEach((l,i)=>{if(sp>=l.min){L=l;nx=LEVELS[i+1]||null}});return{L,nx}}
+function setAv(id,s,pr){const el=$(id),i=((s.name||'?').trim()[0]||'?').toUpperCase();el.innerHTML=okImg(pr.avatar)?`<img src="${pr.avatar}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(i)}
+function render(){const s=portal.student,pr=portal.profile||{},st=portal.settings||{rupiah_per_point:1000,redeem_rupiah_per_point:100},sp=+portal.total_spent||0,{L,nx}=level(sp);
+ setAv('avatar',s,pr);setAv('pAvatar',s,pr);$('helloName').textContent=s.name;$('points').textContent=num(s.points);$('spent').textContent=rp(sp);$('lvName').textContent=L.n;document.documentElement.style.setProperty('--lvc',L.c);
+ $('qrName').textContent=s.name;$('qrPoints').textContent=num(s.points)+' poin';$('pName').textContent=(s.name||'').toUpperCase();$('pId').textContent='ID Member '+(pr.member_no||'-');$('pLevel').textContent='\u2605 '+L.n;$('pPoints').textContent=num(s.points);$('pSpent').textContent=rp(sp);
+ $('pPhone').textContent=pr.phone||'Belum diisi';$('pVer').textContent=portal.needs_contact?'Data belum lengkap':'Terverifikasi';$('pVerSub').textContent=portal.needs_contact?'Lengkapi No. HP':'Sudah dicek kasir';
+ if(nx){$('lvBar').style.width=Math.min(100,Math.round((sp-L.min)/(nx.min-L.min)*100))+'%';$('lvHint').textContent=`Belanja ${rp(nx.min-sp)} lagi untuk naik ke ${nx.n}.`}else{$('lvBar').style.width='100%';$('lvHint').textContent='Kamu sudah di level tertinggi. Terima kasih!'}
+ const bio=!!getBio();$('bioSw').classList.toggle('on',bio);$('bioSub').textContent=bio?'Aktif di perangkat ini':'Belum aktif';$('gRow').classList.toggle('hidden',!ENABLE_GOOGLE);$('gSw').classList.toggle('on',!!pr.google_linked);$('gSub').textContent=pr.google_linked?'Tertaut':'Belum tertaut';
+ renderEvents();renderRewards(s,st);renderHistory();renderNotif();renderHelp(st);$('homeSales').innerHTML=(portal.sales||[]).slice(0,3).map(saleEntry).join('')||'<p class="sub">Belum ada transaksi.</p>'}
+function renderEvents(){const E=portal.events||[],st=portal.settings||{},S=E.length?E.map(x=>({c:COL[x.color]||'s1',h:x.title,p:x.body,i:x.multiplier>1?'star':'bell'})):[{c:'s4',h:'Belanja, Kumpulkan Poin',p:'Setiap belanja '+rp(st.rupiah_per_point)+' dapat 1 poin.',i:'star'}];
+ const html=S.map(x=>`<div class="slide ${x.c}"><h4>${esc(x.h)}</h4><p>${esc(x.p)}</p>${ic(x.i)}</div>`).join('');$('carousel').innerHTML=html;$('evCarousel').innerHTML=html;
+ $('dots').innerHTML=S.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');const car=$('carousel');car.onscroll=()=>{const f=car.firstChild,i=Math.round(car.scrollLeft/(f.offsetWidth+10));document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i))};
+ clearInterval(carTimer);carTimer=setInterval(()=>{if(!$('view-home').classList.contains('active')||S.length<2)return;const w=car.firstChild.offsetWidth+10,i=Math.round(car.scrollLeft/w)+1;car.scrollTo({left:(i>=S.length?0:i)*w,behavior:'smooth'})},4500);
+ $('evList').innerHTML=E.map(x=>`<div class="evi"><b>${esc(x.title)}</b><div class="sub" style="color:#455a4c">${esc(x.body)}</div><div class="sub">${esc(x.starts_on)} s.d. ${esc(x.ends_on)}${x.multiplier>1?' · Poin x'+num(x.multiplier):''}</div></div>`).join('')||'<p class="sub">Belum ada event aktif.</p>'}
+function rcard(r,p){const pct=Math.min(100,Math.round(p/r.points_cost*100)),ok=p>=r.points_cost,out=r.stock!=null&&r.stock<1;return{pct,ok,out,note:out?'Stok habis':ok?'Bisa ditukar di kasir':'Kurang '+num(r.points_cost-p)+' poin'}}
+function renderRewards(s,st){const R=portal.rewards||[];$('homeRewards').innerHTML=R.slice(0,6).map(r=>{const c=rcard(r,s.points);return `<div class="rw"><div class="ri">${ic('gift')}</div><b>${esc(r.name)}</b><div class="c">${num(r.points_cost)} poin</div><div class="bar"><i style="width:${c.pct}%"></i></div><div class="sub ${c.ok&&!c.out?'ok':''}">${c.note}</div></div>`}).join('')||'<p class="sub" style="padding:0 16px">Belum ada hadiah.</p>';
+ $('rewardInfo').innerHTML=`Saldo kamu <b>${num(s.points)} poin</b>. Tukar di kasir lewat menu QR → Tukar Poin. Poin juga bisa dipakai membayar (1 poin = ${rp(st.redeem_rupiah_per_point)}).`;
+ $('rewardList').innerHTML=R.map(r=>{const c=rcard(r,s.points);return `<div class="entry"><div class="rwrow"><div class="ri">${ic('gift')}</div><div><div class="row"><b>${esc(r.name)}</b><b class="pos">${num(r.points_cost)}</b></div><div class="bar" style="margin-top:7px"><i style="width:${c.pct}%"></i></div><div class="sub ${c.ok&&!c.out?'ok':''}">${c.note}${r.stock!=null&&!c.out?' · stok '+r.stock:''}</div></div></div></div>`}).join('')||'<p class="sub">Belum ada hadiah.</p>'}
+function saleEntry(x){const pu=+x.points_used||0,m=x.payment_method||'cash';return `<div class="entry"><div class="row"><b>${esc(x.receipt_no)}</b><b>${rp(x.total_amount)}</b></div><div class="sub">${dt(x.created_at)}</div><div style="margin-top:4px"><span class="tag">${m==='points'?'Poin':pu>0?'Poin + '+(PAY[m]||m):(PAY[m]||m)}</span>${pu>0?`<span class="tag pt">−${num(pu)} poin</span>`:''}${x.points_earned>0?`<span class="tag">+${num(x.points_earned)} poin</span>`:''}</div><div class="sub">${(x.items||[]).map(i=>`${esc(i.product_name)} × ${i.qty}`).join(' · ')}</div></div>`}
+const ptEntry=x=>`<div class="li"><span class="ci">${ic('star')}</span><div><b>${esc(x.description)}</b><small>${dt(x.created_at)}</small></div><b class="${x.points>=0?'pos':'neg'}">${x.points>0?'+':''}${num(x.points)}</b></div>`;
+function renderHistory(){const P=portal.history||[];let h;if(histTab==='sale')h=(portal.sales||[]).map(saleEntry);else h=(histTab==='in'?P.filter(x=>x.points>=0):histTab==='out'?P.filter(x=>x.points<0):P).map(ptEntry);$('histList').innerHTML=h.join('')||'<p class="sub">Belum ada data.</p>'}
+function setTab(t){histTab=t;document.querySelectorAll('#hSeg button').forEach(b=>b.classList.toggle('on',b.dataset.h===t));renderHistory()}
+// ---- QR berputar 120 detik
+function qrSvg(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount();let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c} ${r}h1v1h-1z`;return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges" role="img" aria-label="QR member"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`}
+function setMode(m){qrMode=m;document.querySelectorAll('[data-qr]').forEach(b=>b.classList.toggle('on',b.dataset.qr===m));$('qrHint').textContent=m==='pay'?'Tunjukkan ke kasir sebelum membayar':'Tunjukkan ke kasir untuk menukar poin atau hadiah'}
+async function newQr(){clearInterval(qrTimer);try{if(typeof qrcode==='undefined')throw Error('Pustaka QR belum termuat. Muat ulang halaman.');let r;if(IS_PREVIEW)r={token:'KP.preview'+Math.random().toString(16).slice(2,10),seconds:120};else r=await rpc('student_new_qr',{p_session_token:token,p_purpose:qrMode});
+ qrExp=Date.now()+r.seconds*1000;$('qrCode').innerHTML=qrSvg('KPOIN:'+r.token);tick();qrTimer=setInterval(tick,1000)}catch(e){$('qrLeft').textContent=e.message}}
+function tick(){const s=Math.max(0,Math.round((qrExp-Date.now())/1000));$('qrLeft').textContent=s?`Berlaku ${s} detik lagi`:'QR kedaluwarsa. Tekan "Buat QR baru".';$('qrBox').classList.toggle('exp',!s);if(!s)clearInterval(qrTimer)}
+$('qrNew').onclick=newQr;
+// ---- navigasi
+
+// ===== Pamflet promo dari web kasir (tab Event) =====
+let promoVer=null,promoLast=0,promoRot=null;const DEMO_PROMO=["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoCAIAAABmcd1FAAAALUlEQVR4nO3MQQkAAAgEsItj/xTGMYIpfAiDvZfpOhK1Wq1Wq9VqtVqtVv+vF3llynkQslvAAAAAAElFTkSuQmCC", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoCAIAAABmcd1FAAAALElEQVR4nO3MQQkAAAgEsItjJtMZ1RQ+hMHeS00fiVqtVqvVarVarVar/9cLqKdPrDHx1VkAAAAASUVORK5CYII="];
+async function loadPromoImgs(force){if(!force&&Date.now()-promoLast<60000)return;promoLast=Date.now();let imgs=[];try{if(IS_PREVIEW){imgs=DEMO_PROMO}else{const d=await rpc('public_promo_images');if(d&&promoVer===d.v&&$('evTrack').children.length)return;promoVer=d&&d.v;imgs=(d&&d.images)||[]}}catch(e){imgs=[]}
+ imgs=imgs.filter(okPromo);const box=$('evPromo');if(!imgs.length){box.classList.add('hidden');$('evTrack').innerHTML='';return}
+ $('evTrack').innerHTML=imgs.map((u,i)=>`<img src="${u}" alt="Pamflet promo ${i+1}" data-lb="${i}" class="${i?'':'on'}">`).join('');$('evDots').innerHTML=imgs.length>1?imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';box.classList.remove('hidden');
+ const tr=$('evTrack');let cur=0;clearInterval(promoRot);if(imgs.length>1)promoRot=setInterval(()=>{if(!$('view-event').classList.contains('active'))return;cur=(cur+1)%imgs.length;tr.querySelectorAll('img').forEach((im,x)=>im.classList.toggle('on',x===cur));document.querySelectorAll('#evDots i').forEach((d,x)=>d.classList.toggle('on',x===cur))},5000);
+ tr.onclick=e=>{const im=tr.querySelector('img.on');if(!im)return;const lb=$('lightbox');lb.innerHTML=`<img src="${im.src}" alt="">`;lb.classList.remove('hidden')}}
+const okPromo=v=>typeof v==='string'&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(v)&&v.length<900000;
+$('lightbox').onclick=()=>$('lightbox').classList.add('hidden');
+function go(v,tab,mode){if(v==='event')loadPromoImgs(false);document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id==='view-'+v));document.querySelectorAll('#nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));
+ if(v==='history')setTab(tab||histTab);if(v==='notif'){markSeen();renderNotif()}clearInterval(qrTimer);if(v==='qr'){setMode(mode||qrMode);newQr()}$('kp').scrollTo(0,0)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go,g.dataset.tab,g.dataset.mode);return}const sh=e.target.closest('[data-sheet]');if(sh){openSheet(sh.dataset.sheet);return}
+ const q=e.target.closest('[data-qr]');if(q){setMode(q.dataset.qr);newQr();return}const h=e.target.closest('#hSeg [data-h]');if(h)setTab(h.dataset.h)});
+const seenKey=()=>'kp_seen_'+portal.student.id,getSeen=()=>{try{return +localStorage.getItem(seenKey())||Date.now()-7*864e5}catch(e){return Date.now()-7*864e5}},markSeen=()=>{try{localStorage.setItem(seenKey(),String(Date.now()))}catch(e){}};
+function renderNotif(){const seen=getSeen(),A=(portal.announcements||[]).map(x=>({k:'a',t:x.title,b:x.body,d:x.created_at})),P=(portal.history||[]).slice(0,12).map(x=>({k:x.points>=0?'p':'m',t:x.points>=0?`Poin masuk +${num(x.points)}`:`Poin dipakai ${num(x.points)}`,b:x.description,d:x.created_at})),L=A.concat(P).sort((a,b)=>new Date(b.d)-new Date(a.d)),un=L.filter(x=>new Date(x.d).getTime()>seen).length,bd=$('notifBadge');
+ bd.textContent=un>9?'9+':un;bd.classList.toggle('hidden',!un||$('view-notif').classList.contains('active'));
+ $('notifList').innerHTML=L.map(x=>`<div class="nitem ${new Date(x.d).getTime()>seen?'new':''}"><div class="nic ${x.k==='a'?'a':x.k==='m'?'m':''}">${ic(x.k==='a'?'bell':x.k==='p'?'star':'wallet')}</div><div><div class="nt">${esc(x.t)}</div><div class="sub" style="color:#455a4c">${esc(x.b)}</div><div class="sub">${dt(x.d)}</div></div></div>`).join('')||'<p class="sub">Belum ada notifikasi.</p>'}
+function renderHelp(st){const h=portal.help||{},wa=String(h.whatsapp||'').replace(/\D/g,''),w=wa.startsWith('0')?'62'+wa.slice(1):wa;$('helpNote').textContent=h.note||'Hubungi admin kantin bila ada kendala.';
+ $('helpContact').innerHTML=w?`<a class="btn wa" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${w}?text=${encodeURIComponent('Halo Admin Kantin, saya '+portal.student.name+' (ID '+(portal.profile?.member_no||'-')+') butuh bantuan.')}">Chat WhatsApp Admin</a>`:'<div class="box">Kontak admin belum diatur. Temui petugas kantin langsung.</div>';
+ const F=[['Bagaimana membayar dengan poin?',`Buka QR → Scan Transaksi dan tunjukkan ke kasir, lalu minta metode Poin. Bisa juga campur dengan tunai/QRIS/transfer. 1 poin = ${rp(st.redeem_rupiah_per_point)}. Kasir akan meminta PIN.`],['Poin belum bertambah',`Poin masuk setelah kasir menyelesaikan transaksi (setiap ${rp(st.rupiah_per_point)} = 1 poin, ada promo pengali di menu Event). Data diperbarui tiap 20 detik.`],['QR kedaluwarsa','QR hanya berlaku 120 detik demi keamanan. Tekan "Buat QR baru".'],['Lupa PIN / PIN terkunci','PIN terkunci 15 menit setelah 5 kali salah. Jika lupa PIN, hubungi admin kantin untuk verifikasi dan atur ulang PIN.'],['Cara mendaftar','Buka tab Daftar, isi nama lengkap dan nomor HP aktif, lalu buat PIN 6 angka.'],['Cara menukar hadiah','Buka QR → Tukar Poin, tunjukkan ke kasir, pilih hadiah yang poinnya cukup.']];
+ $('faq').innerHTML=F.map(x=>`<details><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join('')}
+// ---- sheet: lengkapi data, edit profil, ubah PIN
+const sheetClose=()=>$('sheetBg').classList.add('hidden');$('sheetBg').onclick=e=>{if(e.target===$('sheetBg'))sheetClose()};
+function resizeImg(f){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=()=>no(Error('Foto tidak terbaca'));r.onload=()=>{const im=new Image();im.onerror=()=>no(Error('Foto tidak terbaca'));im.onload=()=>{const s=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)})}
+// ---- maskot bawaan (emoji) + maskot dari admin, disimpan sebagai foto profil
+const MASCOTS=['🐯','🐼','🦊','🐱','🐶','🐰','🦁','🐸','🐻','🐧'],MBG=['#fde7c8','#e2f5e4','#ffe0e0','#e0efff','#f3e5ff'];
+function emojiAv(e,i){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle=MBG[i%MBG.length];x.fillRect(0,0,256,256);x.font='150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,128,140);return c.toDataURL('image/jpeg',.9)}
+function shrinkImg(src){return new Promise(ok=>{const im=new Image();im.onerror=()=>ok(null);im.onload=()=>{const k=Math.min(1,256/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};im.src=src})}
+function openSheet(k){const S=h=>{$('sheet').innerHTML=h+'<button class="btn ghost" id="shX">Tutup</button>';$('sheetBg').classList.remove('hidden');$('shX').onclick=sheetClose};
+ if(k==='contact'){S('<h3>Lengkapi data akun</h3><p class="sub">Akun Kpoin memerlukan nomor HP aktif untuk verifikasi dan pemulihan akun.</p><div class="field"><input id="cPhone" type="tel" placeholder="Nomor HP (08...)"></div><button class="btn" id="cSave">Simpan</button><p class="sub" id="cMsg"></p>');
+  $('cSave').onclick=async()=>{try{const p=$('cPhone').value.trim();if(!okPhone(p))throw Error('Nomor HP tidak valid');if(!IS_PREVIEW)await rpc('student_complete_profile',{p_session_token:token,p_phone:p});portal.needs_contact=false;portal.profile.phone=p;render();sheetClose();toast('Data tersimpan')}catch(e){say('cMsg',e.message,true)}}}
+ if(k==='edit'){const s=portal.student,pr=portal.profile||{};S(`<h3>Edit Profil</h3><div class="field"><label>Nama</label><input id="eName" value="${esc(s.name)}"></div><div class="field"><label>Nomor HP</label><input id="ePhone" type="tel" value="${esc(pr.phone||'')}"></div><div class="avatar eprev" id="ePrev"></div><div class="field"><label>Foto profil (opsional)</label><input id="eFoto" type="file" accept="image/*"></div><div class="field"><label>Atau pilih maskot</label><div class="mgrid" id="eMasc"></div></div><button class="btn" id="eSave">Simpan</button><p class="sub" id="eMsg"></p>`);
+  let pick=null;const prev=$('ePrev');setAv('ePrev',s,pr);
+  (async()=>{const L=[];if(okImg(brand.mascot)){const m=await shrinkImg(brand.mascot);if(m)L.push(m)}MASCOTS.forEach((e,i)=>L.push(emojiAv(e,i)));
+   $('eMasc').innerHTML=L.map((u,i)=>`<button type="button" data-i="${i}" aria-label="Maskot ${i+1}"><img src="${u}" alt=""></button>`).join('');
+   $('eMasc').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick=L[+b.dataset.i];$('eFoto').value='';[...$('eMasc').children].forEach(x=>x.classList.toggle('on',x===b));prev.innerHTML=`<img src="${pick}" alt="" style="width:100%;height:100%;object-fit:cover">`}})();
+  $('eFoto').onchange=async()=>{const f=$('eFoto').files[0];if(!f)return;pick=null;[...$('eMasc').children].forEach(x=>x.classList.remove('on'));try{prev.innerHTML=`<img src="${await resizeImg(f)}" alt="" style="width:100%;height:100%;object-fit:cover">`}catch(e){say('eMsg',e.message,true)}};
+  $('eSave').onclick=async()=>{try{const nm=$('eName').value.trim(),ph=$('ePhone').value.trim(),f=$('eFoto').files[0];if(nm.length<2)throw Error('Nama wajib diisi');if(ph&&!okPhone(ph))throw Error('Nomor HP tidak valid');const av=f?await resizeImg(f):pick,chg=ph&&digits(ph)!==digits(pr.phone);
+   if(!IS_PREVIEW)await rpc('student_update_profile',{p_session_token:token,p_full_name:nm,p_phone:chg?ph:null,p_avatar:av});else{portal.student.name=nm;portal.profile.phone=ph||pr.phone;if(av)portal.profile.avatar=av}
+   if(!IS_PREVIEW)await loadPortal();render();sheetClose();toast('Profil diperbarui')}catch(e){say('eMsg',e.message,true)}}}
+ if(k==='pin'){S('<h3>Ubah PIN</h3><div class="field"><input id="pOld" type="password" inputmode="numeric" maxlength="6" placeholder="PIN lama"></div><div class="field"><input id="pNew" type="password" inputmode="numeric" maxlength="6" placeholder="PIN baru (6 angka)"></div><div class="field"><input id="pNew2" type="password" inputmode="numeric" maxlength="6" placeholder="Ulangi PIN baru"></div><button class="btn" id="pSave">Simpan PIN</button><p class="sub" id="pMsg"></p>');
+  $('pSave').onclick=async()=>{try{const o=$('pOld').value,n=$('pNew').value;if(!/^\d{6}$/.test(n))throw Error('PIN baru harus 6 angka');if(n!==$('pNew2').value)throw Error('Ulangi PIN baru dengan benar');if(!IS_PREVIEW)await rpc('student_change_pin',{p_session_token:token,p_old_pin:o,p_new_pin:n});sheetClose();toast('PIN berhasil diubah')}catch(e){say('pMsg',e.message,true)}}}}
+$('bioRow').onclick=async()=>{try{if(getBio()){try{localStorage.removeItem('kp_bio')}catch(e){}toast('Login sidik jari dinonaktifkan')}else{if(IS_PREVIEW){toast('Mode Preview: sidik jari aktif di versi produksi');return}await bioEnable();toast('Login sidik jari aktif. Coba keluar lalu masuk dengan sidik jari.')}render()}catch(e){toast(bioErr(e))}};
+$('gRow').onclick=async()=>{if(IS_PREVIEW){toast('Mode Preview: tautan Google aktif di versi produksi');return}try{if(portal.profile.google_linked){await rpc('student_unlink_google',{p_session_token:token});await loadPortal();render();toast('Tautan Google dilepas')}else{localStorage.setItem('kp_google','link');const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)throw error}}catch(e){toast(e.message)}};
+// ---- sesi
+async function refresh(){try{const b=portal.student.points;await loadPortal();render();if(portal.student.points!==b)toast('Poin diperbarui: '+num(portal.student.points))}catch(e){if(/sesi/i.test(e.message))doLogout()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&portal&&!IS_PREVIEW)refresh()});
+async function doLogout(){clearInterval(pollTimer);clearInterval(carTimer);clearInterval(qrTimer);const t=token;token=null;portal=null;try{localStorage.removeItem('kp_session')}catch(e){}
+ if(!IS_PREVIEW&&t&&!getBio()){try{await rpc('student_logout',{p_session_token:t})}catch(e){}}$('appView').classList.add('hidden');$('authView').classList.remove('hidden');showAuth(false);if(getBio())$('bioBtn').classList.remove('hidden')}
+$('logout').onclick=doLogout;
+$('avatar').onclick=()=>openSheet('edit');$('pAvWrap').onclick=()=>openSheet('edit');
+// ---- ikon tab/HP/PWA = logo yang diupload (bukan logo Blogger)
+function mkIcon(src,cb){const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,512,512);const r=Math.min(480/im.width,480/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(512-w)/2,(512-h)/2,w,h);cb(c.toDataURL('image/png'))}catch(e){}};im.src=src}
+function setIcons(png){if(!DEF_ICON)return;const icon=png||DEF_ICON,type=png?'image/png':'image/svg+xml';
+ document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="apple-touch-icon-precomposed"],link[rel="shortcut icon"]').forEach(e=>e.remove());
+ [['icon',type],['apple-touch-icon','']].forEach(([rel,t])=>{const l=document.createElement('link');l.rel=rel;if(t)l.type=t;l.href=icon;document.head.appendChild(l)});
+ if(PWA_M){PWA_M.icons=[{src:icon,sizes:'512x512',type:type,purpose:'any'}];const m=$('pwaManifest');if(m)m.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(PWA_M))}}
+function applyBrand(){const n=(brand.name||'Kpoin').slice(0,40);$('brName').textContent=n;const l=okImg(brand.logo)?brand.logo:'';$('brLogo').innerHTML=l?`<img src="${l}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:inherit">`:esc(n[0].toUpperCase());if(l)mkIcon(l,setIcons);else setIcons(null)}
+async function loadBrand(){try{const c=JSON.parse(localStorage.getItem('kp_brand')||'null');if(c){brand=c;applyBrand()}}catch(e){}try{const d=await rpc('public_branding');if(d){brand={name:d.name||'',logo:d.logo||d.mascot||'',mascot:d.mascot||''};try{localStorage.setItem('kp_brand',JSON.stringify(brand))}catch(e){}applyBrand()}}catch(e){}}
+async function init(){injectPwa();
+ if(IS_PREVIEW){$('pv').classList.remove('hidden');$('demoBtn').classList.remove('hidden');$('googleBtn').classList.remove('hidden');$('bioBtn').classList.remove('hidden');return}
+ if(SUPABASE_URL.includes('ANDA')||SUPABASE_ANON_KEY.includes('ANDA'))throw Error('Isi SUPABASE_URL dan SUPABASE_ANON_KEY pada kode.');
+ const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storageKey:'kpoin-auth',persistSession:ENABLE_GOOGLE,autoRefreshToken:ENABLE_GOOGLE,detectSessionInUrl:ENABLE_GOOGLE}});
+ loadBrand();if(ENABLE_GOOGLE){$('googleBtn').classList.remove('hidden');await googleReturn()}
+ try{token=localStorage.getItem('kp_session')}catch(e){}if(token){try{await loadPortal();enter();return}catch(e){console.warn(e)}}if(getBio())$('bioBtn').classList.remove('hidden')}
+init().catch(e=>say('loginMsg',e.message,true));
+</script>
+</body>
+</html>
